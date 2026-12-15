@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teranga Drive GPS – Navigation & Guide du Sénégal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090d0b;
+      --bg-surface: #111915;
+      --bg-card: rgba(20, 31, 25, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --senegal-green: #0b8447;
+      --senegal-green-bright: #16a35d;
+      --senegal-gold: #f4c430;
+      --senegal-gold-soft: rgba(244, 196, 48, 0.16);
+      --senegal-red: #e03c31;
+      --text-main: #f3f7f5;
+      --text-muted: #9eb0a6;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(11, 132, 71, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(244, 196, 48, 0.11), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(224, 60, 49, 0.08), transparent 45%);
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Barre supérieure */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 13, 11, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--senegal-green), var(--senegal-green-bright));
+      border: 1.5px solid var(--senegal-gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--senegal-gold);
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(11, 132, 71, 0.35);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-name span {
+      color: var(--senegal-gold);
+    }
+
+    .flag-strip {
+      display: inline-flex;
+      height: 10px;
+      width: 34px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .flag-strip i:nth-child(1) { flex: 1; background: var(--senegal-green-bright); display: block; }
+    .flag-strip i:nth-child(2) { flex: 1; background: var(--senegal-gold); display: block; }
+    .flag-strip i:nth-child(3) { flex: 1; background: var(--senegal-red); display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+
+    .hero-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--senegal-gold-soft);
+      color: var(--senegal-gold);
+      border: 1px solid rgba(244, 196, 48, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--senegal-gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--senegal-green), var(--senegal-green-bright));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(11, 132, 71, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Carte statut & GPS live */
+    .telemetry-card {
+      background: linear-gradient(165deg, rgba(16, 28, 22, 0.92), rgba(11, 17, 14, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(158, 176, 166, 0.12);
+      color: var(--text-muted);
+    }
+
+    .status-pill.active {
+      background: rgba(22, 163, 93, 0.18);
+      color: #4ade80;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .coords-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .coord-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .coord-item strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      color: var(--senegal-gold);
+    }
+
+    .telemetry-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Planificateur d'itinéraire */
+    .planner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .planner-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--senegal-gold);
+    }
+
+    .route-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 132, 71, 0.12);
+      border: 1px solid rgba(22, 163, 93, 0.35);
+      display: none;
+    }
+
+    .route-result.visible {
+      display: block;
+    }
+
+    .route-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 10px 0 12px;
+    }
+
+    .metric span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .metric strong {
+      font-size: 1.2rem;
+      color: var(--senegal-gold);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Filtres et grille des régions */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--senegal-gold);
+    }
+
+    .filter-chip {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: var(--senegal-green);
+      border-color: var(--senegal-green-bright);
+      color: #ffffff;
+    }
+
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .region-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .region-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 196, 48, 0.45);
+    }
+
+    .region-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .region-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .region-zone {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--senegal-gold-soft);
+      color: var(--senegal-gold);
+      white-space: nowrap;
+    }
+
+    .region-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .region-highlights {
+      font-size: 0.84rem;
+      color: #cfe0d6;
+    }
+
+    .region-highlights strong {
+      color: var(--text-main);
+    }
+
+    .region-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .coords-mini {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Urgences */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .emergency-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(224, 60, 49, 0.35);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .emergency-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .emergency-card strong {
+      font-size: 1.05rem;
+    }
+
+    .tel-badge {
+      background: rgba(224, 60, 49, 0.18);
+      color: #ff7b72;
+      border: 1px solid rgba(224, 60, 49, 0.45);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .planner-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <div class="brand-badge">TD</div>
+        <div>
+          <div class="brand-name">Teranga <span>Drive GPS</span><span class="flag-strip" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#itineraire">Itinéraire</a>
+        <a href="#regions">14 Régions</a>
+        <a href="#urgences">Urgences</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Navigation &amp; Découverte · Sénégal</div>
+        <div>
+          <h1>Roulez en toute sérénité à travers le <em>Sénégal</em></h1>
+          <p style="margin-top: 12px;">
+            Estimez vos trajets entre les 14 régions, consultez votre position GPS en temps réel et explorez les sites emblématiques de Dakar à Ziguinchor et Kédougou.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#itineraire">Calculer un trajet</a>
+          <a class="btn btn-secondary" href="#regions">Explorer les 14 régions</a>
+        </div>
+      </div>
+
+      <aside class="telemetry-card" aria-label="Position GPS">
+        <div class="telemetry-header">
+          <h2 style="font-size: 1.2rem;">Position GPS</h2>
+          <span id="gps-status" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="gps-status-text">En attente</span>
+          </span>
+        </div>
+
+        <div class="coords-box">
+          <div class="coord-item">
+            <small>Latitude</small>
+            <strong id="lat-val">14.7167° N</strong>
+          </div>
+          <div class="coord-item">
+            <small>Longitude</small>
+            <strong id="lon-val">-17.4677° W</strong>
+          </div>
+        </div>
+
+        <p id="gps-message" class="telemetry-note">
+          Par défaut, le point de départ est centré sur Dakar. Activez la géolocalisation pour utiliser votre position actuelle.
+        </p>
+
+        <button id="btn-locate" class="btn btn-secondary" type="button">
+          Activer ma position GPS
+        </button>
+      </aside>
+    </section>
+
+    <section id="itineraire" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Calculateur de distance et durée</h2>
+          <p>Estimation routière approximative entre deux régions du Sénégal.</p>
+        </div>
+      </div>
+
+      <div class="planner-card">
+        <form id="route-form" class="planner-form">
+          <div class="field">
+            <label for="origin-select">Ville / Région de départ</label>
+            <select id="origin-select"></select>
+          </div>
+          <div class="field">
+            <label for="dest-select">Ville / Région d'arrivée</label>
+            <select id="dest-select"></select>
+          </div>
+          <button class="btn btn-primary" type="submit">Calculer</button>
+        </form>
+
+        <div id="route-result" class="route-result" role="status" aria-live="polite">
+          <strong id="route-title" style="font-size: 1.05rem;"></strong>
+          <div class="route-metrics">
+            <div class="metric">
+              <span>Distance estimée</span>
+              <strong id="route-distance">--</strong>
+            </div>
+            <div class="metric">
+              <span>Durée moyenne (voiture)</span>
+              <strong id="route-duration">--</strong>
+            </div>
+          </div>
+          <p id="route-tip" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="regions" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Les 14 régions du Sénégal</h2>
+          <p>Filtrez par zone géographique ou recherchez une région, une ville ou un site.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="region-search" class="search-input" type="search" placeholder="Rechercher une région ou un site (ex. Saint-Louis, Gorée, Sine Ngayène)..." aria-label="Rechercher une région" />
+        <button class="filter-chip active" type="button" data-zone="all">Toutes (14)</button>
+        <button class="filter-chip" type="button" data-zone="Littoral & Nord">Littoral &amp; Nord</button>
+        <button class="filter-chip" type="button" data-zone="Centre & Arachide">Centre &amp; Arachide</button>
+        <button class="filter-chip" type="button" data-zone="Est & Sud-Est">Est &amp; Sud-Est</button>
+        <button class="filter-chip" type="button" data-zone="Casamance">Casamance</button>
+      </div>
+
+      <div id="regions-grid" class="regions-grid"></div>
+    </section>
+
+    <section id="urgences" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Numéros d'urgence au Sénégal</h2>
+          <p>À garder à portée de main lors de vos déplacements.</p>
+        </div>
+      </div>
+
+      <div class="emergency-grid">
+        <div class="emergency-card">
+          <div>
+            <strong>Police Secours</strong>
+            <span>Intervention &amp; sécurité</span>
+          </div>
+          <a class="tel-badge" href="tel:17">17</a>
+        </div>
+        <div class="emergency-card">
+          <div>
+            <strong>Sapeurs-Pompiers</strong>
+            <span>Incendies &amp; accidents</span>
+          </div>
+          <a class="tel-badge" href="tel:18">18</a>
+        </div>
+        <div class="emergency-card">
+          <div>
+            <strong>SAMU National</strong>
+            <span>Urgences médicales</span>
+          </div>
+          <a class="tel-badge" href="tel:1515">1515</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Teranga Drive GPS · Interface de navigation et guide régional du Sénégal.
+  </footer>
+
+  <script>
+    const REGIONS = [
+      { nom: "Dakar", zone: "Littoral & Nord", lat: 14.7167, lon: -17.4677, desc: "Presqu'île du Cap-Vert, capitale économique et culturelle.", sites: "Île de Gorée, Monument de la Renaissance, Lac Rose" },
+      { nom: "Thiès", zone: "Littoral & Nord", lat: 14.7833, lon: -16.9333, desc: "Porte de la Petite Côte et carrefour ferroviaire historique.", sites: "Saly, Réserve de Bandia, Joal-Fadiouth" },
+      { nom: "Saint-Louis", zone: "Littoral & Nord", lat: 16.0333, lon: -16.5000, desc: "Ancienne capitale insulaire à l'embouchure du fleuve Sénégal.", sites: "Pont Faidherbe, Parc du Djoudj, Langue de Barbarie" },
+      { nom: "Louga", zone: "Littoral & Nord", lat: 15.6167, lon: -16.2167, desc: "Terre du Ndiambour entre dunes et lac de Guiers.", sites: "Désert de Lompoul, Lac de Guiers" },
+      { nom: "Diourbel", zone: "Centre & Arachide", lat: 14.6500, lon: -16.2333, desc: "Cœur du bassin arachidier et grand pôle spirituel.", sites: "Grande Mosquée de Touba, Diourbel" },
+      { nom: "Fatick", zone: "Centre & Arachide", lat: 14.3333, lon: -16.4167, desc: "Capitale du Sine et porte du Delta du Saloum.", sites: "Delta du Saloum, Toubacouta, Mar Lodj" },
+      { nom: "Kaolack", zone: "Centre & Arachide", lat: 14.1500, lon: -16.0833, desc: "Carrefour commercial majeur sur le fleuve Saloum.", sites: "Médina Baye, Marché central, Salines" },
+      { nom: "Kaffrine", zone: "Centre & Arachide", lat: 14.1050, lon: -15.5500, desc: "Région agricole au centre du pays au riche passé archéologique.", sites: "Cercles mégalithiques de Sine Ngayène" },
+      { nom: "Matam", zone: "Est & Sud-Est", lat: 15.6559, lon: -13.2554, desc: "Cœur du Fouta Toro le long du fleuve Sénégal.", sites: "Berges du fleuve, villages du Fouta" },
+      { nom: "Tambacounda", zone: "Est & Sud-Est", lat: 13.7707, lon: -13.6673, desc: "Plus vaste région du Sénégal, carrefour vers l'Est et le Sud.", sites: "Parc national du Niokolo-Koba" },
+      { nom: "Kédougou", zone: "Est & Sud-Est", lat: 12.5579, lon: -12.1743, desc: "Reliefs du sud-est, cascades et traditions bassari.", sites: "Cascades de Dindéfelo, Pays Bassari" },
+      { nom: "Kolda", zone: "Casamance", lat: 12.8833, lon: -14.9500, desc: "Capitale du Fouladou en Haute-Casamance.", sites: "Fleuve Casamance, forêts du Fouladou" },
+      { nom: "Sédhiou", zone: "Casamance", lat: 12.7081, lon: -15.5569, desc: "Moyenne-Casamance entourée de rizières et de bolongs.", sites: "Fort de Sédhiou, rizières de Marsassoum" },
+      { nom: "Ziguinchor", zone: "Casamance", lat: 12.5667, lon: -16.2667, desc: "Basse-Casamance verdoyante, plages et îles fluviales.", sites: "Cap Skirring, Île de Carabane, Oussouye" }
+    ];
+
+    const originSelect = document.getElementById("origin-select");
+    const destSelect = document.getElementById("dest-select");
+    const regionsGrid = document.getElementById("regions-grid");
+    const searchInput = document.getElementById("region-search");
+    const filterChips = document.querySelectorAll(".filter-chip");
+
+    let activeZone = "all";
+
+    function populateSelects() {
+      REGIONS.forEach((r, index) => {
+        const opt1 = new Option(r.nom, index);
+        const opt2 = new Option(r.nom, index);
+        originSelect.add(opt1);
+        destSelect.add(opt2);
+      });
+      originSelect.value = "0";
+      destSelect.value = "2";
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function formatDuration(hoursFloat) {
+      const totalMinutes = Math.round(hoursFloat * 60);
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      if (h === 0) return `${m} min`;
+      return m === 0 ? `${h} h` : `${h} h ${m.toString().padStart(2, "0")} min`;
+    }
+
+    document.getElementById("route-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const orig = REGIONS[Number(originSelect.value)];
+      const dest = REGIONS[Number(destSelect.value)];
+      const resultBox = document.getElementById("route-result");
+
+      if (orig.nom === dest.nom) {
+        document.getElementById("route-title").textContent = `${orig.nom} → ${dest.nom}`;
+        document.getElementById("route-distance").textContent = "0 km";
+        document.getElementById("route-duration").textContent = "0 min";
+        document.getElementById("route-tip").textContent = "Vous êtes déjà dans la région sélectionnée.";
+        resultBox.classList.add("visible");
+        return;
+      }
+
+      const straightKm = haversineKm(orig.lat, orig.lon, dest.lat, dest.lon);
+      // Coefficient routier indicatif (1.22) et vitesse moyenne estimée (68 km/h)
+      const roadKm = Math.round(straightKm * 1.22);
+      const hours = roadKm / 68;
+
+      document.getElementById("route-title").textContent = `${orig.nom} → ${dest.nom}`;
+      document.getElementById("route-distance").textContent = `~${roadKm} km`;
+      document.getElementById("route-duration").textContent = `~${formatDuration(hours)}`;
+      document.getElementById("route-tip").textContent = `Sites à découvrir à ${dest.nom} : ${dest.sites}.`;
+      resultBox.classList.add("visible");
+    });
+
+    function renderRegions() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = REGIONS.filter((r) => {
+        const zoneMatch = activeZone === "all" || r.zone === activeZone;
+        const textMatch =
+          !query ||
+          r.nom.toLowerCase().includes(query) ||
+          r.desc.toLowerCase().includes(query) ||
+          r.sites.toLowerCase().includes(query);
+        return zoneMatch && textMatch;
+      });
+
+      regionsGrid.innerHTML = "";
+
+      if (!filtered.length) {
+        regionsGrid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1;">Aucune région ne correspond à votre recherche.</p>`;
+        return;
+      }
+
+      filtered.forEach((r) => {
+        const idx = REGIONS.findIndex((item) => item.nom === r.nom);
+        const card = document.createElement("article");
+        card.className = "region-card";
+        card.innerHTML = `
+          <div>
+            <div class="region-top">
+              <h3>${r.nom}</h3>
+              <span class="region-zone">${r.zone}</span>
+            </div>
+            <p class="region-desc" style="margin-top: 8px;">${r.desc}</p>
+            <p class="region-highlights" style="margin-top: 10px;"><strong>À voir :</strong> ${r.sites}</p>
+          </div>
+          <div class="region-footer">
+            <span class="coords-mini">${r.lat.toFixed(2)}°, ${r.lon.toFixed(2)}°</span>
+            <button class="btn btn-secondary btn-sm" type="button" data-dest-index="${idx}">Choisir arrivée</button>
+          </div>
+        `;
+        regionsGrid.appendChild(card);
+      });
+
+      regionsGrid.querySelectorAll("[data-dest-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          destSelect.value = btn.getAttribute("data-dest-index");
+          document.getElementById("itineraire").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("route-form").requestSubmit();
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", renderRegions);
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeZone = chip.getAttribute("data-zone");
+        renderRegions();
+      });
+    });
+
+    // Géolocalisation navigateur
+    const btnLocate = document.getElementById("btn-locate");
+    const gpsStatus = document.getElementById("gps-status");
+    const gpsStatusText = document.getElementById("gps-status-text");
+    const latVal = document.getElementById("lat-val");
+    const lonVal = document.getElementById("lon-val");
+    const gpsMessage = document.getElementById("gps-message");
+
+    btnLocate.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        gpsMessage.textContent = "La géolocalisation n'est pas prise en charge par ce navigateur.";
+        return;
+      }
+      gpsStatusText.textContent = "Recherche...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          latVal.textContent = `${latitude.toFixed(4)}°`;
+          lonVal.textContent = `${longitude.toFixed(4)}°`;
+          gpsStatus.classList.add("active");
+          gpsStatusText.textContent = "GPS actif";
+          gpsMessage.textContent = "Position mise à jour depuis votre appareil.";
+        },
+        () => {
+          gpsStatus.classList.remove("active");
+          gpsStatusText.textContent = "Refusée / Indisponible";
+          gpsMessage.textContent = "Impossible d'obtenir la position GPS. Vérifiez les autorisations de localisation.";
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    populateSelects();
+    renderRegions();
+  </script>
+</body>
+</html>
